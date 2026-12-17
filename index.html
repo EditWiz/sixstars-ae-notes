@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Six Stars – AE note fixes: drop-in guide</title>
+<meta name="claude:search" content="A hand-off guide for an assistant video editor listing five After Effects graphic fixes for a gaming video. Each section plays a preview of the new graphic beside the spot in the current cut, with the exact sequence timecode, the Premiere track, the file path on the team server and which old clip to turn off. Dark editing-room style; also known as a graphics drop-in sheet or EDL-style handoff.">
+<style>
+  :root{
+    --bg:#0f1012; --panel:#17191c; --panel2:#1e2125; --line:#2a2e33;
+    --text:#eceef0; --muted:#9aa1a9; --accent:#ffcf3f; --ok:#5ee08a; --warn:#ff7a59;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  header h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  header p{color:var(--muted);margin:0 0 4px}
+  .tag{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  h2{font-size:20px;margin:40px 0 12px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin:6px 0}
+  code,.path{font-family:var(--mono);font-size:13.5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+  table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.sum th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+  table.sum td.tc{font-family:var(--mono);white-space:nowrap;color:var(--accent)}
+  table.sum a{color:var(--text)}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0;overflow:hidden}
+  .note-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .note-head h3{margin:0;font-size:20px}
+  .num{font:700 14px/1 var(--mono);color:#111;background:var(--accent);padding:6px 8px;border-radius:6px}
+  .note-body{padding:20px 22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  figure{margin:0}
+  figure video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;border:1px solid var(--line);display:block}
+  figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+  dl.spec{display:grid;grid-template-columns:170px 1fr;gap:8px 14px;margin:20px 0 0}
+  @media (max-width:620px){dl.spec{grid-template-columns:1fr}}
+  dl.spec dt{color:var(--muted);font-size:13.5px;padding-top:2px}
+  dl.spec dd{margin:0}
+  .tcbig{font:700 18px/1 var(--mono);color:var(--accent)}
+  .todo{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:#1b1a14;border-radius:0 8px 8px 0}
+  .todo b{color:var(--accent)}
+  .todo ol{margin:6px 0 0;padding-left:20px}
+  .off{color:var(--warn);font-weight:600}
+  .copy{margin-left:6px;font:600 12px/1 -apple-system,sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 7px;cursor:pointer}
+  .copy:hover{color:var(--text);border-color:#4a5058}
+  .flag{color:var(--muted);font-size:14px;margin-top:12px}
+  footer{color:var(--muted);font-size:13px;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">STOKES TWINS · GTA6 SIX STARS · AE NOTE FIXES · 17 DEC 2026</span>
+  <h1 style="margin-top:12px">After Effects note fixes: where each graphic goes</h1>
+  <p>Five new graphics with transparency, rendered at 4K60. Each one goes on top of the old graphic at an exact timecode.</p>
+  <p>Each section shows the new graphic, a clip of where it goes in the current cut (V7), the file's location on the server, and what to turn off.</p>
+</header>
+
+<h2>Before you start</h2>
+<div class="box">
+  <ol class="steps">
+    <li>Open <code>MASTER_GTA6_SIX_STARS_Main_V5.prproj</code> and the sequence <code>DK_GTA6_TRAPPED_SIX_STARS_V4</code> (3840×2160, 60 fps). The timecodes below are <b>sequence timecodes</b>, and they match the <code>DK_GTA6_TRAPPED_SIX_V7.mp4</code> export frame for frame.</li>
+    <li>Import the whole folder from the server:<br>
+      <span class="path" id="p-folder">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/</span><button class="copy" data-copy="p-folder">Copy</button><br>
+      <span style="color:var(--muted);font-size:14px">On the editor's Mac this is mounted at <code>/Volumes/stokestwinsss/stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/</code></span></li>
+    <li>For each graphic: put the playhead on the <b>IN</b> timecode, then drag the file from the Project panel onto the listed track so its start snaps to the playhead. Each file is already trimmed to the exact length of its slot, so the <b>OUT</b> should match without any trimming.</li>
+    <li>Leave <b>Motion at 100%</b> and position centred. The files are full 4K frames, so don't use Scale to Frame Size.</li>
+    <li>Turn off the old graphic under each new one: right-click the clip, then <b>Enable</b> to uncheck it. Don't delete the old clips, so it's easy to go back.</li>
+    <li>Format of every file: QuickTime ProRes 4444 with alpha, 3840×2160, 60 fps, straight from AE.</li>
+  </ol>
+</div>
+
+<h2>At a glance</h2>
+<div class="box" style="padding:6px 12px;overflow-x:auto">
+<table class="sum">
+  <thead><tr><th>Note</th><th>Frame.io</th><th>IN (seq)</th><th>OUT (seq)</th><th>Track</th><th>File</th><th>Turn off</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#n4">#4 Health row, new HP</a></td><td>2:33</td><td class="tc">00:02:31:30</td><td class="tc">00:02:34:09</td><td>V9</td><td><code>NOTE04_HealthRow_NewHP.mov</code></td><td>V7 + V8</td></tr>
+    <tr><td><a href="#n5">#5 Map with health status</a></td><td>5:59</td><td class="tc">00:05:58:59</td><td class="tc">00:06:04:07</td><td>V15</td><td><code>NOTE05_Map_HealthStatus.mov</code></td><td>Nothing (new)</td></tr>
+    <tr><td><a href="#n6">#6 Kat eliminated, HP update</a></td><td>6:46</td><td class="tc">00:06:44:35</td><td class="tc">00:06:47:08</td><td>V8</td><td><code>NOTE06_KatEliminated_HealthUpdate.mov</code></td><td>V6 + V7</td></tr>
+    <tr><td><a href="#n7">#7 Health bar zoom (centre)</a></td><td>7:04</td><td class="tc">00:07:03:11</td><td class="tc">00:07:08:31</td><td>V6</td><td><code>NOTE07_HealthBar_ZoomCentre.mov</code></td><td>V5</td></tr>
+    <tr><td><a href="#n8">#8 Tanner vs Shawn, brighter bars</a></td><td>8:53</td><td class="tc">00:08:50:55</td><td class="tc">00:08:55:01</td><td>V8</td><td><code>NOTE08_TannerVsShawn_BrighterBars.mov</code></td><td>V6 + V7</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- NOTE 4 -->
+<section class="note" id="n4">
+  <div class="note-head"><span class="num">#4</span><h3>Health row: new HP after the first hit</h3><span class="tag">Frame.io 2:33</span></div>
+  <div class="note-body">
+    <div class="grid">
+      <figure><video src="media/note04_graphic.mp4" poster="media/note04_poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>New graphic (the checkerboard is transparent)</figcaption></figure>
+      <figure><video src="media/note04_context.mp4" poster="media/note04_spot.jpg" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
+    </div>
+    <dl class="spec">
+      <dt>IN → OUT (sequence)</dt><dd><span class="tcbig">00:02:31:30</span> → 00:02:34:09 &nbsp;(2.65 s)</dd>
+      <dt>Track</dt><dd><b>V9</b>, directly above <code>Linked Comp 14_2.mov</code> on V8</dd>
+      <dt>File on the server</dt><dd><span class="path" id="p4">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/NOTE04_HealthRow_NewHP.mov</span><button class="copy" data-copy="p4">Copy</button></dd>
+      <dt>What changed</dt><dd>The bars take hits one after another, each with a red damage number and a shake. Alex goes to 88, Tanner 86, Kat 90, Shawn 87.</dd>
+    </dl>
+    <div class="todo"><b>Turn off underneath:</b><ol>
+      <li><span class="off">V8</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 14_2.mov</code></li>
+      <li><span class="off">V7</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 14</code> (dynamic link)</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- NOTE 5 -->
+<section class="note" id="n5">
+  <div class="note-head"><span class="num">#5</span><h3>Map with everyone's health status</h3><span class="tag">Frame.io 5:59</span></div>
+  <div class="note-body">
+    <div class="grid">
+      <figure><video src="media/note05_graphic.mp4" poster="media/note05_poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>New graphic (full frame, no transparency)</figcaption></figure>
+      <figure><video src="media/note05_context.mp4" poster="media/note05_spot.jpg" controls loop playsinline preload="metadata"></video><figcaption>Where it goes: starts on the flash cut into the jet gameplay</figcaption></figure>
+    </div>
+    <dl class="spec">
+      <dt>IN → OUT (sequence)</dt><dd><span class="tcbig">00:05:58:59</span> → 00:06:04:07 &nbsp;(5.13 s)</dd>
+      <dt>Track</dt><dd><b>V15</b>, an empty track above the gameplay (V13) and the timer (V14)</dd>
+      <dt>File on the server</dt><dd><span class="path" id="p5">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/NOTE05_Map_HealthStatus.mov</span><button class="copy" data-copy="p5">Copy</button></dd>
+      <dt>What changed</dt><dd>A new graphic built from the landing map. Everyone drops in, then their HP rings drain: Alex 80, Tanner 77, Shawn 79, Kat 41. Alan goes grey and his ring reads OUT.</dd>
+    </dl>
+    <div class="todo"><b>Nothing to turn off.</b> This graphic is new. It covers the start of the jet gameplay and the carrier-deck shot (06:00:53). If you want to keep the carrier shot, slide the map to start after it.</div>
+  </div>
+</section>
+
+<!-- NOTE 6 -->
+<section class="note" id="n6">
+  <div class="note-head"><span class="num">#6</span><h3>Kat eliminated: health update</h3><span class="tag">Frame.io 6:46</span></div>
+  <div class="note-body">
+    <div class="grid">
+      <figure><video src="media/note06_graphic.mp4" poster="media/note06_poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>New graphic (the checkerboard is transparent)</figcaption></figure>
+      <figure><video src="media/note06_context.mp4" poster="media/note06_spot.jpg" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut</figcaption></figure>
+    </div>
+    <dl class="spec">
+      <dt>IN → OUT (sequence)</dt><dd><span class="tcbig">00:06:44:35</span> → 00:06:47:08 &nbsp;(2.55 s)</dd>
+      <dt>Track</dt><dd><b>V8</b>, directly above <code>Linked Comp 17_1.mov</code> on V7</dd>
+      <dt>File on the server</dt><dd><span class="path" id="p6">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/NOTE06_KatEliminated_HealthUpdate.mov</span><button class="copy" data-copy="p6">Copy</button></dd>
+      <dt>What changed</dt><dd>The players still in take bigger hits (-26, -31…), and the bars end at 74, 69 and 71.</dd>
+    </dl>
+    <div class="todo"><b>Turn off underneath:</b><ol>
+      <li><span class="off">V7</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 17_1.mov</code></li>
+      <li><span class="off">V6</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 17</code> (dynamic link)</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- NOTE 7 -->
+<section class="note" id="n7">
+  <div class="note-head"><span class="num">#7</span><h3>Health bar: zoomed into the centre</h3><span class="tag">Frame.io 7:04</span></div>
+  <div class="note-body">
+    <div class="grid">
+      <figure><video src="media/note07_graphic.mp4" poster="media/note07_poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>New graphic (the checkerboard is transparent)</figcaption></figure>
+      <figure><video src="media/note07_context.mp4" poster="media/note07_spot.jpg" controls loop playsinline preload="metadata"></video><figcaption>Where it goes: the old "Health Bar Graphic to Be Added" placeholder</figcaption></figure>
+    </div>
+    <dl class="spec">
+      <dt>IN → OUT (sequence)</dt><dd><span class="tcbig">00:07:03:11</span> → 00:07:08:31 &nbsp;(5.33 s)</dd>
+      <dt>Track</dt><dd><b>V6</b>, directly above <code>Linked Comp 18</code> on V5</dd>
+      <dt>File on the server</dt><dd><span class="path" id="p7">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/NOTE07_HealthBar_ZoomCentre.mov</span><button class="copy" data-copy="p7">Copy</button></dd>
+      <dt>What changed</dt><dd>This replaces the placeholder text. The health tracker punches into the centre with a bounce, holds, then shrinks out.</dd>
+    </dl>
+    <div class="todo"><b>Turn off underneath:</b><ol>
+      <li><span class="off">V5</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 18</code> (dynamic link: the placeholder)</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- NOTE 8 -->
+<section class="note" id="n8">
+  <div class="note-head"><span class="num">#8</span><h3>Tanner vs Shawn: brighter health bars</h3><span class="tag">Frame.io 8:53</span></div>
+  <div class="note-body">
+    <div class="grid">
+      <figure><video src="media/note08_graphic.mp4" poster="media/note08_poster.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>New graphic (the checkerboard is transparent)</figcaption></figure>
+      <figure><video src="media/note08_context.mp4" poster="media/note08_spot.jpg" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut</figcaption></figure>
+    </div>
+    <dl class="spec">
+      <dt>IN → OUT (sequence)</dt><dd><span class="tcbig">00:08:50:55</span> → 00:08:55:01 &nbsp;(4.10 s)</dd>
+      <dt>Track</dt><dd><b>V8</b>, directly above <code>Linked Comp 20.mov</code> on V7</dd>
+      <dt>File on the server</dt><dd><span class="path" id="p8">stookestwins/Gaming/05_SixStars/05_Graphics/AE_Notes_Fixes_2026-12-17/NOTE08_TannerVsShawn_BrighterBars.mov</span><button class="copy" data-copy="p8">Copy</button></dd>
+      <dt>What changed</dt><dd>The bars are thicker, brighter and fully opaque instead of faded.</dd>
+    </dl>
+    <div class="todo"><b>Turn off underneath:</b><ol>
+      <li><span class="off">V7</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 20.mov</code></li>
+      <li><span class="off">V6</span> <code>DK_GTA6_SIX_STARS_Main_V2 Linked Comp 20</code> (dynamic link)</li>
+    </ol></div>
+  </div>
+</section>
+
+<h2>Not included yet</h2>
+<div class="box">
+  <p style="margin:0"><b>#2 (Frame.io 1:34), the arrow on the underwater Alan shot</b>, is still waiting for a decision on what the arrow should point at. It will be added here once it's done.</p>
+</div>
+
+<footer>Previews are 720p H.264 and only for checking placement. Always edit with the ProRes files from the server.</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.copy).textContent.trim();
+  navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1200)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selected – press ⌘C'});
+}));
+</script>
+</body>
+</html>
